@@ -2,9 +2,9 @@
   "name": "limited-concurrency-queue",
   "version": "1.1.1",
   "description": "Queue that allows for limiting concurrent execution to a configured maximum number",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "scripts": {
-    "build": "tsc"
+    "build": "rm -rf dist && tsc"
   },
   "author": "Chris Waters",
   "repository": "https://github.com/crispwaters/limited-concurrency-queue",
