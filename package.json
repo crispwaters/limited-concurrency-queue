@@ -4,7 +4,7 @@
   "description": "Queue that allows for limiting concurrent execution to a configured maximum number",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
+    "build": "tsc"
   },
   "author": "Chris Waters",
   "repository": "https://github.com/crispwaters/limited-concurrency-queue",
@@ -14,5 +14,8 @@
       "test",
       "expect"
     ]
+  },
+  "devDependencies": {
+    "typescript": "^5.5.2"
   }
 }
