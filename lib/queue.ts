@@ -8,7 +8,7 @@ type QueueItem = {
 }
 
 export class Queue {
-    items: QueueItem[]
+    items: QueueItem[] = []
     maxConcurrency = 10
     threshold = Infinity
 
@@ -45,7 +45,9 @@ export class Queue {
         this.#startTimestamp = Date.now()
         while (this.#isExecuting && this.items.length) {
             await this.#concurrencyControl()
-            if (this.#shouldStop()) break
+            if (this.#shouldStop()) {
+                break
+            }
             this.#runNext()
         }
         while (this.#nConcurrency > 0) {
@@ -53,12 +55,14 @@ export class Queue {
         }
     }
 
-    async #sleep (ms: number): Promise<any> {
-        return new Promise(resolve => setTimeout(resolve, ms))
+    async #sleep (ms: number): Promise<void> {
+        await new Promise(resolve => setTimeout(resolve, ms))
     }
 
-    async #isThresholdExceeded () {
-        return (Date.now() - this.#startTimestamp) > this.threshold
+    #isThresholdExceeded () {
+        const elapsedTime = Date.now() - this.#startTimestamp
+        const isExceeded = elapsedTime > this.threshold
+        return isExceeded
     }
 
     async #concurrencyControl () {
@@ -72,10 +76,14 @@ export class Queue {
         const next = this.items.shift()
         if (next === undefined) return
         this.#nConcurrency++
-        Promise.resolve(next()).then(() => this.#nConcurrency--)
+        Promise.resolve(next()).then(() => {
+            this.#nConcurrency--
+        })
     }
 
     #shouldStop () {
-        return this.#isExecuting === false || this.#isThresholdExceeded()
+        const isExecuting = this.#isExecuting
+        const isThresholdExceeded = this.#isThresholdExceeded()
+        return !isExecuting || isThresholdExceeded
     }
 }
