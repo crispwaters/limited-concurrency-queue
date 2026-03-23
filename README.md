@@ -1,3 +1,7 @@
+> 🚧
+>
+> Package migrated, use [@gwgs/lcq](https://github.com/wgsg/gwgs/tree/main/libs/lcq)
+
 # limited-concurrency-queue
 
 [![Maintainability](https://api.codeclimate.com/v1/badges/595ec60efac64affa139/maintainability)](https://codeclimate.com/github/crispwaters/limited-concurrency-queue/maintainability) [![Test Coverage](https://api.codeclimate.com/v1/badges/595ec60efac64affa139/test_coverage)](https://codeclimate.com/github/crispwaters/limited-concurrency-queue/test_coverage) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com) [![Build Status](https://travis-ci.com/crispwaters/limited-concurrency-queue.svg?branch=main)](https://travis-ci.com/crispwaters/limited-concurrency-queue)
