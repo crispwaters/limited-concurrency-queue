@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "module": "ESNext",
+        "outDir": "./dist",
+        "allowJs": false,
+        "target": "ESNext",
+        "declaration": true,
+        "sourceMap": true,
+        "moduleResolution": "Node"
+    },
+    "include": ["./lib/**/*"],
+    "tsc-alias": {
+        "resolveFullPaths": true,
+        "verbose": false
+    }
+}
